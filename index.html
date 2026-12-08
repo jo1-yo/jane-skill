@@ -30,6 +30,15 @@
   h1 { font-size: 44px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
   .sub { color: var(--mute); margin-top: 12px; font-size: 17px; }
 
+  main { position: relative; }
+  .lang { position: absolute; top: 8px; right: 0; display: flex; gap: 2px; }
+  .lang button {
+    border: 0; background: transparent; color: var(--mute); cursor: pointer;
+    font: 500 12px Inter, sans-serif; padding: 4px 8px; border-radius: 999px;
+  }
+  .lang button[aria-pressed="true"] { color: var(--ink); background: var(--pill); }
+  .what { margin-top: 20px; font-size: 14px; color: var(--mute); max-width: 440px; }
+
   .tabs { display: inline-flex; gap: 2px; margin-top: 40px; padding: 3px; border-radius: 999px; background: var(--pill); }
   .tab {
     border: 0; background: transparent; color: var(--mute);
@@ -81,12 +90,18 @@
 </head>
 <body>
 <main>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="en" aria-pressed="true">EN</button>
+    <button data-lang="zh" aria-pressed="false">中文</button>
+  </div>
+
   <h1>jane</h1>
-  <p class="sub">Prompting playbook for AI fiction, images and video. One skill, any agent.</p>
+  <p class="sub" data-zh="让你像 Master Jane 一样，prompt 出你想要的故事、图片和视频。Whatever you want.">Prompt the stories, images and videos you want, like Master Jane. Whatever you want.</p>
+  <p class="what" data-zh="这是一个 skill：一份装进你 AI agent 的说明书，写 prompt 时它会自动用上 Jane 验证过的方法。">This is a skill: a playbook your AI agent loads on its own whenever it writes a prompt, using methods Jane has proven.</p>
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" data-for="cc">Claude Code</button>
-    <button class="tab" role="tab" aria-selected="false" data-for="other">Other agents</button>
+    <button class="tab" role="tab" aria-selected="false" data-for="other" data-zh="其他 agent">Other agents</button>
   </div>
 
   <div class="card">
@@ -96,20 +111,31 @@
     </div>
     <div class="panel" id="other" hidden>
       <div class="row"><code>git clone https://github.com/jo1-yo/jane-skill</code><button class="copy">Copy</button></div>
-      <p class="note">Copy <b>skills/jane</b> into your agent's skills folder, or paste <b>SKILL.md</b> into its prompt. <a href="https://github.com/jo1-yo/jane-skill/archive/refs/heads/main.zip">Download zip</a></p>
+      <p class="note"><span data-zh="把 <b>skills/jane</b> 放进你 agent 的 skills 文件夹，或者把 <b>SKILL.md</b> 贴进它的 prompt。">Copy <b>skills/jane</b> into your agent's skills folder, or paste <b>SKILL.md</b> into its prompt.</span> <a href="https://github.com/jo1-yo/jane-skill/archive/refs/heads/main.zip" data-zh="下载 zip">Download zip</a></p>
     </div>
   </div>
 
   <ul>
-    <li><span>Fiction</span><span>Stories that hook, chat that feels human</span></li>
-    <li><span>Image</span><span>Film-still looks, faces that stay the same</span></li>
-    <li><span>Video</span><span>Clips with motion, ads that aren't slideshows</span></li>
-    <li><span>Voice</span><span>Characters that don't sound like AI</span></li>
+    <li><span data-zh="故事">Stories</span><span data-zh="让人追着看的故事，像真人一样的角色对话">Plots that hook, chat that feels human</span></li>
+    <li><span data-zh="图片">Images</span><span data-zh="电影胶片质感，同一张脸不走样">Film-still looks, faces that stay the same</span></li>
+    <li><span data-zh="视频">Videos</span><span data-zh="有动作的镜头，不像 PPT 的广告">Clips with motion, ads that aren't slideshows</span></li>
+    <li><span data-zh="配音">Voice</span><span data-zh="角色声音不再有 AI 味">Characters that don't sound like AI</span></li>
   </ul>
 
   <footer><a href="https://github.com/jo1-yo/jane-skill">GitHub</a> &nbsp;·&nbsp; <a href="https://imjane.top">Jane Zhang</a></footer>
 </main>
 <script>
+  const i18n = [...document.querySelectorAll('[data-zh]')];
+  i18n.forEach(el => el.dataset.en = el.innerHTML);
+  function setLang(l) {
+    i18n.forEach(el => el.innerHTML = el.dataset[l]);
+    document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+  let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved || (/^zh/i.test(navigator.language) ? 'zh' : 'en'));
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
     document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
     document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== t.dataset.for);

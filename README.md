@@ -2,6 +2,8 @@
 
 Jane Zhang's prompting playbook as an agent skill. It covers fiction, images, video and voice. Your agent learns the patterns behind work that shipped.
 
+Install page: https://imjane.top/jane-skill
+
 ## Install
 
 **Claude Code**

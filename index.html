@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jane — a prompting skill</title>
+<meta name="description" content="Jane Zhang's prompting playbook for AI fiction, images, video and voice. One skill, any agent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfbfd;
+    --ink: #1d1d1f;
+    --mute: #86868b;
+    --line: rgba(0,0,0,.06);
+    --glass: rgba(255,255,255,.72);
+    --pill: #e8e8ed;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 15px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 48px 16px;
+  }
+  main { width: 100%; max-width: 520px; }
+  h1 { font-size: 44px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+  .sub { color: var(--mute); margin-top: 12px; font-size: 17px; }
+
+  .tabs { display: inline-flex; gap: 2px; margin-top: 40px; padding: 3px; border-radius: 999px; background: var(--pill); }
+  .tab {
+    border: 0; background: transparent; color: var(--mute);
+    font: 500 13px Inter, sans-serif; padding: 7px 16px; border-radius: 999px; cursor: pointer;
+  }
+  .tab[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+
+  .card {
+    margin-top: 16px; padding: 8px;
+    background: var(--glass);
+    backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--line); border-radius: 18px;
+  }
+  .panel[hidden] { display: none; }
+  .row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 12px 12px 16px; border-radius: 12px;
+  }
+  .row + .row { border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
+  code {
+    flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+    font: 400 13.5px/1.4 "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  code::-webkit-scrollbar { display: none; }
+  .copy {
+    flex: none; border: 0; cursor: pointer;
+    background: var(--pill); color: var(--ink);
+    font: 500 12px Inter, sans-serif; padding: 6px 12px; border-radius: 999px;
+  }
+  .copy.done { color: var(--mute); }
+  .note { color: var(--mute); font-size: 13px; padding: 4px 16px 10px; }
+  .note a { color: var(--ink); }
+
+  ul { list-style: none; margin-top: 40px; color: var(--mute); font-size: 14px; }
+  li { padding: 10px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; }
+  li span:first-child { color: var(--ink); }
+
+  footer { margin-top: 40px; font-size: 13px; color: var(--mute); }
+  footer a { color: var(--mute); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 36px; }
+    body { align-items: flex-start; padding-top: 64px; }
+    code { white-space: normal; overflow-wrap: anywhere; font-size: 13px; }
+    li { flex-direction: column; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>jane</h1>
+  <p class="sub">Prompting playbook for AI fiction, images and video. One skill, any agent.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-for="cc">Claude Code</button>
+    <button class="tab" role="tab" aria-selected="false" data-for="other">Other agents</button>
+  </div>
+
+  <div class="card">
+    <div class="panel" id="cc">
+      <div class="row"><code>/plugin marketplace add jo1-yo/jane-skill</code><button class="copy">Copy</button></div>
+      <div class="row"><code>/plugin install jane@jane</code><button class="copy">Copy</button></div>
+    </div>
+    <div class="panel" id="other" hidden>
+      <div class="row"><code>git clone https://github.com/jo1-yo/jane-skill</code><button class="copy">Copy</button></div>
+      <p class="note">Copy <b>skills/jane</b> into your agent's skills folder, or paste <b>SKILL.md</b> into its prompt. <a href="https://github.com/jo1-yo/jane-skill/archive/refs/heads/main.zip">Download zip</a></p>
+    </div>
+  </div>
+
+  <ul>
+    <li><span>Fiction</span><span>Stories that hook, chat that feels human</span></li>
+    <li><span>Image</span><span>Film-still looks, faces that stay the same</span></li>
+    <li><span>Video</span><span>Clips with motion, ads that aren't slideshows</span></li>
+    <li><span>Voice</span><span>Characters that don't sound like AI</span></li>
+  </ul>
+
+  <footer><a href="https://github.com/jo1-yo/jane-skill">GitHub</a> &nbsp;·&nbsp; <a href="https://imjane.top">Jane Zhang</a></footer>
+</main>
+<script>
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+    document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== t.dataset.for);
+  });
+  document.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
+    const text = b.previousElementSibling.textContent;
+    try { await navigator.clipboard.writeText(text); } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(b.previousElementSibling);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges();
+    }
+    b.textContent = 'Copied'; b.classList.add('done');
+    setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1400);
+  });
+</script>
+</body>
+</html>

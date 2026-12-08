@@ -1,0 +1,12 @@
+{
+  "name": "jane",
+  "owner": { "name": "Jane Zhang", "url": "https://imjane.top" },
+  "metadata": { "description": "Jane Zhang's agent skills." },
+  "plugins": [
+    {
+      "name": "jane",
+      "source": "./",
+      "description": "Jane Zhang's prompting playbook for AI fiction, images, video and voice."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "jane",
+  "description": "Jane Zhang's prompting playbook for AI fiction, images, video and voice.",
+  "version": "0.1.0",
+  "author": { "name": "Jane Zhang", "url": "https://imjane.top" },
+  "homepage": "https://github.com/jo1-yo/jane-skill",
+  "repository": "https://github.com/jo1-yo/jane-skill",
+  "license": "MIT",
+  "keywords": ["prompting", "image", "video", "fiction", "skill"]
+}
